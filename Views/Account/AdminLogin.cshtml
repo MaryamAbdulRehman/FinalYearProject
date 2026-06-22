@@ -1,0 +1,426 @@
+@{
+    ViewData["Title"] = "Admin Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login - Mind2Deck</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0B1A33;
+            color: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .admin-login-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 450px;
+            padding: 2rem;
+        }
+
+        .admin-login-card {
+            background: #112240;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 160, 23, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(212, 160, 23, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-login-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(212, 160, 23, 0.1) 50%, 
+                transparent 70%);
+            animation: shine 3s infinite linear;
+            z-index: 0;
+        }
+
+        @@keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .admin-login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-logo i {
+            font-size: 2.5rem;
+            color: #D4A017;
+            animation: pulse 2s infinite;
+        }
+
+        @@keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .admin-logo span {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #D4A017, #b88a12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .admin-login-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #D4A017;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .admin-login-header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #D4A017;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #0B1A33;
+            border: 2px solid rgba(212, 160, 23, 0.2);
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #D4A017;
+            box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.15);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .admin-seal {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-seal-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(212, 160, 23, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border: 2px solid #D4A017;
+            font-size: 1.5rem;
+            color: #D4A017;
+        }
+
+        .btn-admin {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #D4A017, #b88a12);
+            border: none;
+            border-radius: 8px;
+            color: #0B1A33;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 160, 23, 0.3);
+            background: linear-gradient(135deg, #b88a12, #9a720f);
+        }
+
+        .back-to-main {
+            text-align: center;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-to-main a {
+            color: #D4A017;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-to-main a:hover {
+            color: #b88a12;
+        }
+
+        .admin-warning {
+            background: rgba(212, 160, 23, 0.1);
+            border: 1px solid rgba(212, 160, 23, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-warning i {
+            color: #D4A017;
+            margin-right: 0.5rem;
+        }
+
+        .admin-warning p {
+            color: #D4A017;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        /* Security indicator */
+        .security-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background: #0B1A33;
+            border: 1px solid rgba(212, 160, 23, 0.2);
+            border-radius: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .security-status span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .security-status .secure {
+            color: #27ae60;
+        }
+
+        .form-check {
+            margin-top: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-check-input {
+            margin-right: 0.5rem;
+            accent-color: #D4A017;
+        }
+
+        .form-check-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .alert-danger {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            color: #dc3545;
+        }
+
+        /* Selection color */
+        ::selection {
+            background: rgba(212, 160, 23, 0.3);
+            color: #D4A017;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0B1A33;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D4A017;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b88a12;
+        }
+
+        /* Responsive */
+        @@media (max-width: 480px) {
+            .admin-login-container {
+                padding: 1rem;
+            }
+            
+            .admin-login-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="admin-login-container">
+        <div class="admin-login-card">
+            <div class="admin-login-header">
+                <div class="admin-logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>MIND2DECK</span>
+                </div>
+                <h1>Administrator Access</h1>
+                <p>Restricted area - Authorized personnel only</p>
+            </div>
+
+            <div class="security-status">
+                <span><i class="fas fa-lock"></i> Secure Connection</span>
+                <span class="secure"><i class="fas fa-check-circle"></i> Encrypted</span>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                @foreach (var modelState in ViewData.ModelState.Values)
+                {
+                    @foreach (var error in modelState.Errors)
+                    {
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle"></i> @error.ErrorMessage
+                        </div>
+                    }
+                }
+            }
+
+            <form method="post" id="adminLoginForm">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user-shield"></i> Admin ID
+                    </label>
+                    <input type="email" class="form-control" id="adminEmail" 
+                           name="Email" placeholder="Enter admin email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-key"></i> Security Key
+                    </label>
+                    <input type="password" class="form-control" id="adminPassword" 
+                           name="Password" placeholder="Enter security key" required>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="adminRemember" name="RememberMe">
+                        <label class="form-check-label" for="adminRemember">
+                            <i class="fas fa-fingerprint"></i> Remember this device
+                        </label>
+                    </div>
+                </div>
+
+                <div class="admin-seal">
+                    <div class="admin-seal-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-admin">
+                    <i class="fas fa-unlock-alt"></i> Authenticate
+                </button>
+
+                <div class="admin-warning">
+                    <p><i class="fas fa-exclamation-triangle"></i> 
+                    Unauthorized access to this system is prohibited and may be subject to legal action.</p>
+                </div>
+            </form>
+
+            <div class="back-to-main">
+                <a href="/">
+                    <i class="fas fa-arrow-left"></i> Back to Main Site
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-focus on email field
+        document.getElementById('adminEmail').focus();
+    </script>
+</body>
+</html>

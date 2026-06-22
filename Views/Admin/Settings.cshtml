@@ -1,0 +1,629 @@
+@{
+    ViewData["Title"] = "Admin Settings";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="container">
+    <div class="admin-header">
+        <h1><i class="fas fa-sliders-h"></i> Admin Settings</h1>
+        <p>Configure platform settings and features</p>
+    </div>
+
+    <div class="settings-tabs">
+        <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="general"><i class="fas fa-cog"></i> General</button>
+            <button class="tab-btn" data-tab="features"><i class="fas fa-star"></i> Features</button>
+            <button class="tab-btn" data-tab="limits"><i class="fas fa-sliders-h"></i> Limits</button>
+            <button class="tab-btn" data-tab="notifications"><i class="fas fa-bell"></i> Notifications</button>
+            <button class="tab-btn" data-tab="security"><i class="fas fa-shield-alt"></i> Security</button>
+        </div>
+
+        <!-- General Settings -->
+        <div class="tab-content active" id="general">
+            <form>
+                <div class="form-group">
+                    <label class="form-label">Site Name</label>
+                    <input type="text" class="form-control" value="Mind2Deck">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Site Description</label>
+                    <textarea class="form-control" rows="3">AI-Powered Presentation Generator</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Support Email</label>
+                    <input type="email" class="form-control" value="support@mind2deck.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Timezone</label>
+                    <select class="form-control">
+                        <option>UTC</option>
+                        <option>EST</option>
+                        <option>PST</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="maintenanceMode">
+                        <label class="form-check-label" for="maintenanceMode">
+                            Enable Maintenance Mode
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Settings</button>
+            </form>
+        </div>
+
+        <!-- Features Settings -->
+        <div class="tab-content" id="features">
+            <form>
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="aiGeneration" checked>
+                        <label class="form-check-label" for="aiGeneration">
+                            Enable AI Generation
+                        </label>
+                    </div>
+                    <small class="form-text">Allow users to generate content using AI</small>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="imageGeneration" checked>
+                        <label class="form-check-label" for="imageGeneration">
+                            Enable Image Generation
+                        </label>
+                    </div>
+                    <small class="form-text">Allow users to generate images</small>
+                </div>
+
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="collaboration">
+                        <label class="form-check-label" for="collaboration">
+                            Enable Collaboration
+                        </label>
+                    </div>
+                    <small class="form-text">Allow users to collaborate on presentations</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Settings</button>
+            </form>
+        </div>
+
+        <!-- Limits Settings -->
+        <div class="tab-content" id="limits">
+            <form>
+                <div class="form-group">
+                    <label class="form-label">Max Presentations per User</label>
+                    <input type="number" class="form-control" value="50" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Max Slides per Presentation</label>
+                    <input type="number" class="form-control" value="100" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Max Images per Presentation</label>
+                    <input type="number" class="form-control" value="200" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Max File Size (MB)</label>
+                    <input type="number" class="form-control" value="50" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Session Timeout (minutes)</label>
+                    <input type="number" class="form-control" value="30" min="5">
+                </div>
+
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Settings</button>
+            </form>
+        </div>
+
+        <!-- Notifications Settings -->
+        <div class="tab-content" id="notifications">
+            <form>
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="emailNewUser" checked>
+                        <label class="form-check-label" for="emailNewUser">
+                            Email on new user registration
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="emailErrors" checked>
+                        <label class="form-check-label" for="emailErrors">
+                            Email on system errors
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="emailHighUsage">
+                        <label class="form-check-label" for="emailHighUsage">
+                            Email on high resource usage
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="emailDaily" checked>
+                        <label class="form-check-label" for="emailDaily">
+                            Send daily digest
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Notification Email</label>
+                    <input type="email" class="form-control" value="admin@mind2deck.com">
+                </div>
+
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Settings</button>
+            </form>
+        </div>
+
+        <!-- Security Settings -->
+        <div class="tab-content" id="security">
+            <form>
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="twoFactorEnabled">
+                        <label class="form-check-label" for="twoFactorEnabled">
+                            Require 2FA for admin accounts
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="httpsOnly" checked>
+                        <label class="form-check-label" for="httpsOnly">
+                            HTTPS only
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password Min Length</label>
+                    <input type="number" class="form-control" value="8" min="6" max="20">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Session Expiry (hours)</label>
+                    <input type="number" class="form-control" value="24" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Max Login Attempts</label>
+                    <input type="number" class="form-control" value="5" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Lockout Duration (minutes)</label>
+                    <input type="number" class="form-control" value="15" min="1">
+                </div>
+
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Settings</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background-color: #0B1A33;
+        color: #FFFFFF;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    /* Admin Header */
+    .admin-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding: 1rem;
+    }
+
+    .admin-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #D4A017;
+        text-shadow: 0 0 30px rgba(212, 160, 23, 0.3);
+        margin-bottom: 0.5rem;
+    }
+
+    .admin-header h1 i {
+        color: #D4A017;
+        margin-right: 0.5rem;
+    }
+
+    .admin-header p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.1rem;
+        font-weight: 400;
+    }
+
+    /* Settings Tabs Container */
+    .settings-tabs {
+        background: #112240;
+        border: 1px solid rgba(212, 160, 23, 0.15);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    /* Tab Buttons */
+    .tab-buttons {
+        display: flex;
+        gap: 0;
+        background: rgba(212, 160, 23, 0.05);
+        border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+        flex-wrap: wrap;
+    }
+
+    .tab-btn {
+        flex: 1;
+        padding: 1rem;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.6);
+        cursor: pointer;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        min-width: 150px;
+        border-bottom: 3px solid transparent;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.95rem;
+    }
+
+    .tab-btn:hover {
+        color: #D4A017;
+        background: rgba(212, 160, 23, 0.05);
+    }
+
+    .tab-btn.active {
+        color: #D4A017;
+        border-bottom-color: #D4A017;
+    }
+
+    /* Tab Content */
+    .tab-content {
+        display: none;
+        padding: 2rem;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    /* Form Groups */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #D4A017;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: #0B1A33;
+        border: 2px solid rgba(212, 160, 23, 0.3);
+        border-radius: 10px;
+        color: #fff;
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #D4A017;
+        box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.1);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    select.form-control {
+        cursor: pointer;
+    }
+
+    select.form-control option {
+        background: #0B1A33;
+        color: #fff;
+    }
+
+    /* Checkbox Styles */
+    .form-check {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: #D4A017;
+    }
+
+    .form-check-label {
+        color: white;
+        cursor: pointer;
+        font-weight: 500;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .form-text {
+        display: block;
+        margin-top: 0.25rem;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.85rem;
+        font-weight: 400;
+    }
+
+    /* Button Styles */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: none;
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        background: #D4A017;
+        color: #0B1A33;
+    }
+
+    .btn-primary:hover {
+        background: #b88a12;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(212, 160, 23, 0.3);
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .container {
+            padding: 1rem;
+        }
+
+        .admin-header h1 {
+            font-size: 1.8rem;
+        }
+
+        .admin-header p {
+            font-size: 1rem;
+        }
+
+        .tab-btn {
+            flex: 0 1 calc(50% - 0.5rem);
+            font-size: 0.85rem;
+            min-width: auto;
+            padding: 0.75rem;
+        }
+
+        .tab-content {
+            padding: 1.5rem;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+        }
+
+        .form-control {
+            padding: 0.65rem 0.85rem;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .admin-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .tab-btn {
+            font-size: 0.75rem;
+            padding: 0.6rem;
+        }
+
+        .tab-content {
+            padding: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-check-label {
+            font-size: 0.9rem;
+        }
+
+        .form-text {
+            font-size: 0.75rem;
+        }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #0B1A33;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #D4A017;
+        border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #b88a12;
+    }
+
+    /* Selection */
+    ::selection {
+        background: rgba(212, 160, 23, 0.3);
+        color: #D4A017;
+    }
+</style>
+}
+
+@section Scripts {
+<script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tabName = this.dataset.tab;
+            
+            // Remove active from all buttons and contents
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            // Add active to clicked button and corresponding content
+            this.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        });
+    });
+
+    // Unified Save Function
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const settings = {};
+            formData.forEach((value, key) => {
+                // Handle checkboxes
+                if (this.elements[key].type === 'checkbox') {
+                    settings[key] = this.elements[key].checked;
+                } else {
+                    settings[key] = value;
+                }
+            });
+
+            showNotification('Applying changes...', 'info');
+
+            fetch('/Admin/SavePlatformSettings', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value
+                },
+                body: JSON.stringify(settings)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                } else {
+                    showNotification('Error: ' + result.message, 'error');
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showNotification('Failed to save settings to server', 'error');
+            });
+        });
+    });
+
+    function showNotification(message, type = 'info') {
+        const colors = {
+            'success': '#D4A017',
+            'error': '#dc3545',
+            'info': '#D4A017',
+            'warning': '#ffc107'
+        };
+        
+        let notification = document.querySelector('.notification');
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.className = 'notification';
+            document.body.appendChild(notification);
+        }
+        
+        notification.innerText = message;
+        notification.style.color = colors[type] || '#D4A017';
+        notification.style.borderColor = colors[type] || '#D4A017';
+        notification.style.display = 'block';
+        
+        setTimeout(() => {
+            notification.style.display = 'none';
+        }, 3000);
+    }
+</script>
+<style>
+    .notification {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #112240;
+        color: #D4A017;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        border: 2px solid #D4A017;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        z-index: 9999;
+        font-weight: 600;
+        display: none;
+    }
+</style>
+}

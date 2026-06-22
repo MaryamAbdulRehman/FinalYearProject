@@ -1,0 +1,768 @@
+@{
+    ViewData["Title"] = "Projects Dashboard";
+}
+
+<div class="container-fluid dashboard-container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1 class="mb-4">📊 Projects Dashboard</h1>
+            
+            <!-- Dashboard Summary -->
+            <div class="row summary-cards mb-4">
+                <div class="col-md-3">
+                    <div class="card summary-card bg-primary text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">📑 Presentations</h5>
+                            <p class="card-text summary-count" id="presentationCount">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card summary-card bg-success text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">🎨 Images</h5>
+                            <p class="card-text summary-count" id="imageCount">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card summary-card bg-danger text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">🎬 Videos</h5>
+                            <p class="card-text summary-count" id="videoCount">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card summary-card bg-info text-white">
+                        <div class="card-body">
+                            <h5 class="card-title">✨ Total Items</h5>
+                            <p class="card-text summary-count" id="totalCount">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Presentations Section -->
+        <div class="col-lg-4">
+            <div class="section-card">
+                <div class="section-header">
+                    <h3>📑 Presentations</h3>
+                    <button class="btn btn-sm btn-primary" onclick="createNewPresentation()">
+                        ➕ New
+                    </button>
+                </div>
+
+                <div id="presentationsList" class="items-list">
+                    <div class="text-center text-muted">
+                        <p>Loading presentations...</p>
+                        <div class="spinner-border spinner-border-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Images Section -->
+        <div class="col-lg-4">
+            <div class="section-card">
+                <div class="section-header">
+                    <h3>🎨 Generated Images</h3>
+                    <button class="btn btn-sm btn-success" onclick="toggleImageGallery()">
+                        👁️ View All
+                    </button>
+                </div>
+
+                <div id="imagesPreview" class="items-preview">
+                    <div class="text-center text-muted">
+                        <p>Loading images...</p>
+                        <div class="spinner-border spinner-border-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Videos Section -->
+        <div class="col-lg-4">
+            <div class="section-card">
+                <div class="section-header">
+                    <h3>🎬 Generated Videos</h3>
+                    <button class="btn btn-sm btn-danger" onclick="toggleVideoGallery()">
+                        👁️ View All
+                    </button>
+                </div>
+
+                <div id="videosPreview" class="items-preview">
+                    <div class="text-center text-muted">
+                        <p>Loading videos...</p>
+                        <div class="spinner-border spinner-border-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Full Screen Image Gallery Modal -->
+<div class="modal fade" id="imageGalleryModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">🎨 All Generated Images</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="galleryContent" class="gallery-grid">
+                    <div class="text-center">
+                        <p>Loading images...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Full Screen Video Gallery Modal -->
+<div class="modal fade" id="videoGalleryModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">🎬 All Generated Videos</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="videosGalleryContent" class="videos-grid">
+                    <div class="text-center">
+                        <p>Loading videos...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Presentation Details Modal -->
+<div class="modal fade" id="presentationModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="presentationModalTitle">Presentation Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="presentationDetails">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="editPresentationBtn">
+                    ✏️ Edit
+                </button>
+                <button type="button" class="btn btn-danger" id="deletePresentationBtn">
+                    🗑️ Delete
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.dashboard-container {
+    background: #f8f9fa;
+    padding: 20px;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.summary-card {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.summary-count {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px 0 0 0;
+}
+
+.section-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.section-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.items-list {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 500px;
+}
+
+.items-preview {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 500px;
+}
+
+.item-card {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-card:hover {
+    background: #e8f4f8;
+    border-color: #0d6efd;
+    transform: translateX(5px);
+}
+
+.item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-meta {
+    font-size: 12px;
+    color: #666;
+    margin-top: 3px;
+}
+
+.item-actions {
+    display: flex;
+    gap: 5px;
+    margin-left: 10px;
+}
+
+.btn-sm-icon {
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-edit {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #138496;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #c82333;
+}
+
+.btn-view {
+    background: #28a745;
+    color: white;
+}
+
+.btn-view:hover {
+    background: #218838;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.gallery-item {
+    position: relative;
+    background: #f0f0f0;
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-item .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 12px;
+    padding: 10px;
+    text-align: center;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.video-item {
+    background: #f0f0f0;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.video-item:hover {
+    transform: scale(1.02);
+}
+
+.video-thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 40px;
+}
+
+.video-info {
+    padding: 10px;
+    background: white;
+}
+
+.video-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin: 0 0 5px 0;
+}
+
+.video-meta {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-draft {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-deleted {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+</style>
+
+<script>
+const apiBaseUrl = '/api/projects';
+let currentPresentationId = null;
+
+// Initialize dashboard
+document.addEventListener('DOMContentLoaded', function() {
+    loadDashboardData();
+    
+    // Auto-refresh every 10 seconds
+    setInterval(loadDashboardData, 10000);
+});
+
+// Load all dashboard data
+async function loadDashboardData() {
+    try {
+        // Load summary
+        const summaryResponse = await fetch(`${apiBaseUrl}/summary`);
+        const summary = await summaryResponse.json();
+        
+        document.getElementById('presentationCount').textContent = summary.presentations;
+        document.getElementById('imageCount').textContent = summary.images;
+        document.getElementById('videoCount').textContent = summary.videos;
+        document.getElementById('totalCount').textContent = summary.total;
+
+        // Load presentations
+        loadPresentations();
+        
+        // Load images preview
+        loadImagesPreview();
+        
+        // Load videos preview
+        loadVideosPreview();
+    } catch (error) {
+        console.error('Error loading dashboard:', error);
+    }
+}
+
+// Load presentations list
+async function loadPresentations() {
+    try {
+        const response = await fetch(`${apiBaseUrl}/presentations`);
+        const presentations = await response.json();
+
+        const listContainer = document.getElementById('presentationsList');
+        
+        if (presentations.length === 0) {
+            listContainer.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">📑</div>
+                    <p>No presentations yet</p>
+                    <button class="btn btn-sm btn-primary" onclick="createNewPresentation()">
+                        Create One
+                    </button>
+                </div>
+            `;
+            return;
+        }
+
+        listContainer.innerHTML = presentations.map(p => `
+            <div class="item-card" onclick="viewPresentation(${p.id})">
+                <div class="item-info">
+                    <div class="item-title">${escapeHtml(p.title)}</div>
+                    <div class="item-meta">
+                        <span class="status-badge status-${p.status}">${p.status}</span>
+                        <span style="margin-left: 10px;">📄 ${p.slideCount} slides</span>
+                    </div>
+                    <div class="item-meta">
+                        ${p.hasImages ? '🎨 Has Images' : ''}
+                        ${p.hasVideo ? '🎬 Has Video' : ''}
+                    </div>
+                </div>
+                <div class="item-actions">
+                    <button class="btn-sm-icon btn-view" onclick="event.stopPropagation(); openPresentation(${p.id})">
+                        👁️
+                    </button>
+                    <button class="btn-sm-icon btn-delete" onclick="event.stopPropagation(); deletePresentation(${p.id})">
+                        🗑️
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error('Error loading presentations:', error);
+    }
+}
+
+// Load images preview
+async function loadImagesPreview() {
+    try {
+        const response = await fetch(`${apiBaseUrl}/images`);
+        const images = await response.json();
+
+        const container = document.getElementById('imagesPreview');
+        
+        if (images.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">🎨</div>
+                    <p>No images generated yet</p>
+                </div>
+            `;
+            return;
+        }
+
+        const previewImages = images.slice(0, 6);
+        container.innerHTML = `
+            <div class="gallery-grid">
+                ${previewImages.map(img => `
+                    <div class="gallery-item">
+                        <img src="${escapeHtml(img.imageUrl)}" alt="Generated image" onerror="this.src='/images/placeholder.png'">
+                        <div class="overlay">
+                            <small>${escapeHtml(img.prompt.substring(0, 30))}...</small>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+            ${images.length > 6 ? `<p class="text-center text-muted mt-2">+${images.length - 6} more images</p>` : ''}
+        `;
+    } catch (error) {
+        console.error('Error loading images:', error);
+    }
+}
+
+// Load videos preview
+async function loadVideosPreview() {
+    try {
+        const response = await fetch(`${apiBaseUrl}/videos`);
+        const videos = await response.json();
+
+        const container = document.getElementById('videosPreview');
+        
+        if (videos.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">🎬</div>
+                    <p>No videos generated yet</p>
+                </div>
+            `;
+            return;
+        }
+
+        const previewVideos = videos.slice(0, 3);
+        container.innerHTML = previewVideos.map(v => `
+            <div class="item-card" onclick="playVideo('${escapeHtml(v.videoUrl)}')">
+                <div class="item-info">
+                    <div class="item-title">🎬 ${escapeHtml(v.presentationTitle)}</div>
+                    <div class="item-meta">
+                        Quality: <strong>${v.quality}</strong> • Duration: <strong>${v.duration.toFixed(1)}s</strong>
+                    </div>
+                </div>
+                <div class="item-actions">
+                    <button class="btn-sm-icon btn-view" onclick="event.stopPropagation()">
+                        ▶️
+                    </button>
+                </div>
+            </div>
+        `).join('');
+        
+        if (videos.length > 3) {
+            container.innerHTML += `<p class="text-center text-muted mt-2">+${videos.length - 3} more videos</p>`;
+        }
+    } catch (error) {
+        console.error('Error loading videos:', error);
+    }
+}
+
+// Toggle image gallery
+async function toggleImageGallery() {
+    try {
+        const response = await fetch(`${apiBaseUrl}/images`);
+        const images = await response.json();
+
+        const content = document.getElementById('galleryContent');
+        
+        if (images.length === 0) {
+            content.innerHTML = '<p class="text-center text-muted">No images yet</p>';
+        } else {
+            content.innerHTML = `
+                <div class="gallery-grid">
+                    ${images.map(img => `
+                        <div class="gallery-item" onclick="viewFullImage('${escapeHtml(img.imageUrl)}', '${escapeHtml(img.prompt)}')">
+                            <img src="${escapeHtml(img.imageUrl)}" alt="Generated image" onerror="this.src='/images/placeholder.png'">
+                            <div class="overlay">
+                                <small>${escapeHtml(img.prompt.substring(0, 50))}...</small>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        const modal = new bootstrap.Modal(document.getElementById('imageGalleryModal'));
+        modal.show();
+    } catch (error) {
+        console.error('Error loading gallery:', error);
+    }
+}
+
+// Toggle video gallery
+async function toggleVideoGallery() {
+    try {
+        const response = await fetch(`${apiBaseUrl}/videos`);
+        const videos = await response.json();
+
+        const content = document.getElementById('videosGalleryContent');
+        
+        if (videos.length === 0) {
+            content.innerHTML = '<p class="text-center text-muted">No videos yet</p>';
+        } else {
+            content.innerHTML = `
+                <div class="videos-grid">
+                    ${videos.map(v => `
+                        <div class="video-item" onclick="playVideo('${escapeHtml(v.videoUrl)}')">
+                            <div class="video-thumbnail">▶️</div>
+                            <div class="video-info">
+                                <p class="video-title">${escapeHtml(v.presentationTitle)}</p>
+                                <p class="video-meta">
+                                    Quality: ${v.quality}<br>
+                                    Duration: ${v.duration.toFixed(1)}s
+                                </p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        const modal = new bootstrap.Modal(document.getElementById('videoGalleryModal'));
+        modal.show();
+    } catch (error) {
+        console.error('Error loading videos:', error);
+    }
+}
+
+// View presentation details
+async function viewPresentation(id) {
+    currentPresentationId = id;
+    try {
+        const response = await fetch(`${apiBaseUrl}/presentations`);
+        const presentations = await response.json();
+        const presentation = presentations.find(p => p.id === id);
+
+        if (!presentation) return;
+
+        document.getElementById('presentationModalTitle').textContent = presentation.title;
+        document.getElementById('presentationDetails').innerHTML = `
+            <div class="presentation-details">
+                <h5>${escapeHtml(presentation.title)}</h5>
+                <p><strong>Topic:</strong> ${escapeHtml(presentation.topic)}</p>
+                <p><strong>Status:</strong> <span class="status-badge status-${presentation.status}">${presentation.status}</span></p>
+                <p><strong>Slides:</strong> ${presentation.slideCount}</p>
+                <p><strong>Created:</strong> ${new Date(presentation.createdAt).toLocaleDateString()}</p>
+                <p><strong>Updated:</strong> ${new Date(presentation.updatedAt || presentation.createdAt).toLocaleDateString()}</p>
+                <div class="mt-3">
+                    ${presentation.hasImages ? '<span class="badge bg-success">Has Images</span>' : ''}
+                    ${presentation.hasVideo ? '<span class="badge bg-danger">Has Video</span>' : ''}
+                </div>
+            </div>
+        `;
+
+        const modal = new bootstrap.Modal(document.getElementById('presentationModal'));
+        modal.show();
+    } catch (error) {
+        console.error('Error viewing presentation:', error);
+    }
+}
+
+// Open presentation
+function openPresentation(id) {
+    window.location.href = `/dashboard/presenter?id=${id}`;
+}
+
+// Delete presentation
+async function deletePresentation(id) {
+    if (!confirm('Are you sure you want to delete this presentation?')) return;
+
+    try {
+        const response = await fetch(`${apiBaseUrl}/presentations/${id}`, {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' }
+        });
+
+        if (response.ok) {
+            alert('Presentation deleted');
+            loadDashboardData();
+        }
+    } catch (error) {
+        console.error('Error deleting presentation:', error);
+        alert('Error deleting presentation');
+    }
+}
+
+// Create new presentation
+function createNewPresentation() {
+    window.location.href = '/dashboard/editor';
+}
+
+// View full image
+function viewFullImage(url, prompt) {
+    alert(`Prompt: ${prompt}\n\nImage URL: ${url}`);
+}
+
+// Play video
+function playVideo(url) {
+    window.open(url, '_blank');
+}
+
+// Helper function to escape HTML
+function escapeHtml(text) {
+    if (!text) return '';
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
+}
+</script>

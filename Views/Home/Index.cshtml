@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>MIND2DECK · Free AI PowerPoint Generator | Unlimited Slides, Chatbot & Themes</title>
+  <!-- Font Awesome & Google Fonts: Updated Font Stack with Poppins + Inter + modern fallbacks -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      /* NEW FONT STYLES: Modern hybrid stack using Poppins for headings, Inter for body, plus robust fallbacks */
+      font-family: 'Inter', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: radial-gradient(circle at 10% 20%,#0e1f3a, #0B1A33 90%);
+      color: #FFFFFF;
+      line-height: 1.6;
+      overflow-x: hidden;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    /* Updated heading typography — more expressive, refined */
+    h1, h2, h3, h4, .hero-line, .section-title, .brand-badge, .btn, .feature-card h3, .slide-title, .stat-number {
+      font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .landing-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    @@media (min-width: 768px) {
+      .landing-wrapper { padding: 3rem 2.5rem; }
+    }
+
+    /* Snowfall Animation */
+    .snow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: snowfall linear infinite;
+    }
+    @@keyframes snowfall {
+      0% { transform: translateY(-10px) translateX(0); }
+      100% { transform: translateY(105vh) translateX(30px); }
+    }
+
+    /* DEMO VIDEO SECTION - TOP */
+    .demo-video-section {
+      margin-bottom: 3rem;
+      text-align: center;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .demo-video-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #FFFFFF 0%, #D4A017 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: 'Poppins', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .demo-video-title i {
+      color: #D4A017;
+      font-size: 2.2rem;
+      background: none;
+      -webkit-background-clip: initial;
+      background-clip: initial;
+      animation: pulse 2s infinite;
+    }
+
+    @@keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.15); }
+    }
+
+    .video-container {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 3px solid rgba(212, 160, 23, 0.5);
+      box-shadow: 0 30px 60px -15px rgba(212, 160, 23, 0.35), 0 0 0 8px rgba(212, 160, 23, 0.08);
+      background: #000;
+      aspect-ratio: 16 / 9;
+      transition: all 0.4s ease;
+    }
+
+    .video-container:hover {
+      border-color: #D4A017;
+      box-shadow: 0 40px 80px -20px rgba(212, 160, 23, 0.5), 0 0 0 12px rgba(212, 160, 23, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-overlay-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: rgba(212, 160, 23, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10;
+      pointer-events: none;
+      box-shadow: 0 0 40px rgba(212, 160, 23, 0.6);
+    }
+
+    .video-container.playing .video-overlay-play {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .video-overlay-play i {
+      font-size: 2rem;
+      color: #0B1A33;
+      margin-left: 5px;
+    }
+
+    .video-container:hover .video-overlay-play {
+      background: #D4A017;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .video-caption {
+      margin-top: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Inter', monospace;
+      font-weight: 400;
+    }
+
+    .video-caption i {
+      color: #D4A017;
+    }
+
+    .divider {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(212,160,23,0.4), transparent);
+      margin: 2rem 0;
+    }
+
+    /* Hero Section */
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    .hero-text-area {
+      max-width: 950px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 160, 23, 0.08);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(212, 160, 23, 0.25);
+      padding: 0.5rem 1.4rem;
+      border-radius: 60px;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #f5e7b2;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      animation: fadeInUp 0.8s ease;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: -0.2px;
+    }
+
+    .animated-text-container {
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .hero-line {
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      text-align: center;
+      font-family: 'Poppins', 'Inter', sans-serif;
+    }
+
+    .dynamic-text-line {
+      position: relative;
+      min-height: 5rem;
+      margin: 0.25rem 0;
+    }
+
+    .word-fade-container {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 5rem;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .fade-word {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeWordAnimation 9s infinite;
+      background: linear-gradient(135deg, #FFFFFF 0%, #f5e0a0 40%, #D4A017 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: clamp(2.5rem, 8vw, 4.2rem);
+      font-weight: 800;
+      text-shadow: 0 0 35px rgba(212, 160, 23, 0.25);
+      line-height: 1.2;
+      font-family: 'Poppins', 'Inter', sans-serif;
+    }
+
+    .fade-word:nth-child(1) { animation-delay: 0s; }
+    .fade-word:nth-child(2) { animation-delay: 3s; }
+    .fade-word:nth-child(3) { animation-delay: 6s; }
+
+    @@keyframes fadeWordAnimation {
+      0%, 5% { opacity: 0; transform: translateY(20px); }
+      10%, 25% { opacity: 1; transform: translateY(0); }
+      30%, 100% { opacity: 0; transform: translateY(-20px); }
+    }
+
+    .glow-underline {
+      color: #D4A017;
+      position: relative;
+      display: inline-block;
+    }
+    .glow-underline::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: rgba(212, 160, 23, 0.4);
+      filter: blur(6px);
+      border-radius: 10px;
+      z-index: -1;
+    }
+
+    .hero-description {
+      font-size: clamp(1rem, 3.5vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 750px;
+      margin: 1.5rem auto 2.5rem;
+      font-weight: 400;
+      animation: fadeInUp 1s ease 0.5s both;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+    }
+
+    @@keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 0.5rem;
+      animation: fadeInUp 1s ease 0.8s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+      border: none;
+      font-family: 'Poppins', 'Inter', sans-serif;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      letter-spacing: -0.2px;
+    }
+
+    .btn-primary {
+      background: #D4A017;
+      color: #0B1A33;
+      box-shadow: 0 12px 28px -8px rgba(212, 160, 23, 0.4), 0 0 0 1px rgba(212, 160, 23, 0.2) inset;
+    }
+    .btn-primary:hover {
+      background: #e3b12e;
+      transform: scale(1.02) translateY(-4px);
+    }
+    .btn-outline {
+      background: rgba(11, 26, 51, 0.5);
+      color: #D4A017;
+      border: 1.5px solid rgba(212, 160, 23, 0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(212, 160, 23, 0.12);
+      border-color: #D4A017;
+      transform: translateY(-3px);
+    }
+    .btn-small {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.85rem;
+    }
+    .trust-badge {
+      margin-top: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      font-family: 'Inter', monospace;
+      font-weight: 450;
+    }
+
+    /* Section Titles - refined typography */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      border-left: 5px solid #D4A017;
+      padding-left: 1rem;
+      color: #FFFFFF;
+      font-family: 'Poppins', 'Inter', sans-serif;
+      letter-spacing: -0.01em;
+    }
+    .section-title i {
+      color: #D4A017;
+      font-size: 2rem;
+    }
+
+    /* Feature Cards Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+    }
+    .feature-card {
+      background: rgba(17, 34, 64, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 160, 23, 0.18);
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      transition: all 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: #D4A017;
+      box-shadow: 0 20px 40px -12px rgba(212, 160, 23, 0.25);
+    }
+    .feature-icon {
+      font-size: 2.8rem;
+      color: #D4A017;
+      margin-bottom: 0.5rem;
+    }
+    .feature-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #f5e7b2;
+      font-family: 'Poppins', 'Inter', sans-serif;
+      letter-spacing: -0.3px;
+    }
+    .feature-card p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+      font-family: 'Inter', sans-serif;
+    }
+    .feature-highlight {
+      display: inline-block;
+      background: rgba(212, 160, 23, 0.15);
+      border: 1px solid rgba(212, 160, 23, 0.3);
+      border-radius: 20px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      color: #D4A017;
+      font-weight: 600;
+      align-self: flex-start;
+      margin-top: auto;
+      font-family: 'Inter', monospace;
+    }
+
+    /* Image Gallery Cards */
+    .double-rows-gallery {
+      margin: 3rem 0;
+    }
+    .image-rows-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    @@media (max-width: 1100px) {
+      .image-rows-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @@media (max-width: 800px) {
+      .image-rows-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @@media (max-width: 500px) {
+      .image-rows-grid { grid-template-columns: 1fr; }
+    }
+    .edu-img-card {
+      background: #112240;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(212,160,23,0.3);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .edu-img-card:hover {
+      transform: translateY(-6px);
+      border-color: #D4A017;
+      box-shadow: 0 20px 30px -12px rgba(212,160,23,0.3);
+    }
+    .img-box {
+      width: 100%;
+      aspect-ratio: 1 / 0.9;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .edu-img-card:hover .img-box img {
+      transform: scale(1.03);
+    }
+    .img-caption {
+      padding: 0.8rem 1rem 1rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .img-caption h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #f5e7b2;
+      font-family: 'Poppins', sans-serif;
+    }
+    .img-caption p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 5px;
+      font-family: 'Inter', monospace;
+    }
+
+    /* Carousel Styles */
+    .carousel-section {
+      margin-bottom: 3rem;
+    }
+    .carousel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .carousel-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .carousel-title i {
+      color: #D4A017;
+      font-size: 1.5rem;
+    }
+    .carousel-title h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-family: 'Poppins', 'Inter', sans-serif;
+    }
+    .carousel-nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(212, 160, 23, 0.1);
+      border: 1px solid rgba(212, 160, 23, 0.3);
+      color: #D4A017;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .carousel-nav-btn:hover {
+      background: #D4A017;
+      color: #0B1A33;
+    }
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 1.5rem;
+    }
+    .carousel-slide {
+      flex: 0 0 calc(33.333% - 1rem);
+      min-width: 280px;
+    }
+    @@media (max-width: 768px) {
+      .carousel-slide { flex: 0 0 calc(50% - 0.75rem); }
+    }
+    @@media (max-width: 480px) {
+      .carousel-slide { flex: 0 0 100%; }
+    }
+    .presentation-slide {
+      background: #112240;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(212,160,23,0.15);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide-thumbnail {
+      height: 160px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .slide-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slide-info {
+      padding: 1.2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #f5e7b2;
+      font-family: 'Poppins', 'Inter', sans-serif;
+    }
+    .slide-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      flex-wrap: wrap;
+      font-family: 'Inter', monospace;
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(212,160,23,0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .carousel-dot.active {
+      width: 24px;
+      border-radius: 10px;
+      background: #D4A017;
+    }
+
+    /* About section refined */
+    .about-section {
+      margin-top: 3rem;
+      padding: 2.5rem;
+      background: linear-gradient(135deg, rgba(17,34,64,0.6), rgba(11,26,51,0.9));
+      border-radius: 32px;
+      border: 1px solid rgba(212, 160, 23, 0.2);
+      margin-bottom: 2rem;
+    }
+    .stats-mini {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #D4A017;
+      font-family: 'Poppins', sans-serif;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      color: rgba(255,255,255,0.8);
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Modal */
+    .image-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    .image-modal.active {
+      display: flex;
+    }
+    .modal-image {
+      max-width: 85%;
+      max-height: 85vh;
+      border-radius: 20px;
+      border: 3px solid #D4A017;
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      background: #D4A017;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #0B1A33;
+      border: none;
+      transition: all 0.3s;
+    }
+    .modal-close:hover {
+      background: #e3b12e;
+      transform: scale(1.1);
+    }
+    .bg-glow {
+      position: fixed;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(212,160,23,0.08), transparent);
+      top: -10vh;
+      right: -15vw;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid rgba(212,160,23,0.2);
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      font-family: 'Inter', monospace;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #FFFFFF 0%, #D4A017 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .mb-1 { margin-bottom: 1rem; }
+    .mb-2 { margin-bottom: 2rem; }
+    .mb-3 { margin-bottom: 3rem; }
+    .mt-1 { margin-top: 1rem; }
+    .mt-2 { margin-top: 2rem; }
+    .gap-2 { gap: 2rem; }
+    .flex-wrap { flex-wrap: wrap; }
+    .align-center { align-items: center; }
+
+    @@media (max-width: 768px) {
+      .demo-video-title {
+        font-size: 1.6rem;
+      }
+      .video-container {
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="snow-container"></div>
+<div class="bg-glow"></div>
+<div class="landing-wrapper">
+
+  <div class="hero-grid">
+    <div class="hero-text-area">
+      <span class="brand-badge"><i class="fas fa-graduation-cap"></i> MIND2DECK · Free for Everyone</span>
+      <div class="animated-text-container">
+        <div class="hero-line">Transform Your</div>
+        <div class="dynamic-text-line"><span class="word-fade-container"><span class="fade-word">Ideas</span><span class="fade-word">Vision</span><span class="fade-word">Content</span></span></div>
+        <div class="hero-line">into <span class="glow-underline">Stunning Presentations</span></div>
+      </div>
+      <p class="hero-description">MIND2DECK is a completely <strong style="color:#D4A017;">FREE</strong> AI Powered platform that generates professional PowerPoint slides, provides a smart chatbot for explanation, and offers multiple themes & fonts  all with <strong style="color:#D4A017;">no limitations</strong>.</p>
+      <div class="hero-actions">
+        <a href="/Account/Login" class="btn btn-primary"><i class="fas fa-rocket"></i> Get Start Free</a>
+        <a href="#allFeatures" class="btn btn-outline"><i class="fas fa-play-circle"></i> Explore All Features</a>
+      </div>
+      <div class="trust-badge">
+        <span><i class="fas fa-check-circle"></i> No Credit Card Required</span>
+        <span><i class="fas fa-infinity"></i> Unlimited Generations</span>
+        <span><i class="fas fa-shield-alt"></i> Data Stored Securely</span>
+        <span><i class="fas fa-clock"></i> 2 Minute Setup</span>
+      </div>
+    </div>
+  <div class="divider"></div>
+
+  <div class="demo-video-section">
+    <h1 class="demo-video-title">
+      <i class="fas fa-play-circle"></i> What is Mind2Deck?
+      <i class="fas fa-play-circle"></i>
+    </h1>
+    <div class="video-container" id="demoVideoContainer" onclick="toggleDemoVideo()">
+      <video id="demoVideo" preload="metadata"
+       poster="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=900&h=506&fit=crop">
+        <source src="/videos/mind2deck-video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="video-overlay-play" id="videoPlayButton">
+        <i class="fas fa-play"></i>
+      </div>
+    </div>
+    <p class="video-caption">
+      <i class="fas fa-info-circle"></i> Watch this quick demo to see how MIND2DECK works completely free & unlimited
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div id="allFeatures">
+    <div class="section-title"><i class="fas fa-file-powerpoint"></i> PowerPoint Generation Free & Unlimited</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-magic"></i></div>
+        <h3>AI-Powered Slide Creation</h3>
+        <p>Enter any topic, and MIND2DECK instantly generates a complete, well structured PowerPoint presentation. No templates to buy, no slide limits just pure content</p>
+        <span class="feature-highlight"><i class="fas fa-infinity"></i> Unlimited Slides</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-robot"></i></div>
+        <h3>Smart Chatbot Explanation</h3>
+        <p>Every slide comes with a built in AI chatbot that explains the content, answers questions, and helps you understand complex topics without leaving the platform.</p>
+        <span class="feature-highlight"><i class="fas fa-comments"></i> Context Aware Chat</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-palette"></i></div>
+        <h3>Multiple Themes & Templates</h3>
+        <p>Choose from a wide variety of professional themes, color schemes, and layouts. Academic, Corporate, Creative  MIND2DECK has templates for every need</p>
+        <span class="feature-highlight"><i class="fas fa-swatchbook"></i> 20+ Themes</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-font"></i></div>
+        <h3>Custom Fonts & Typography</h3>
+        <p>Apply different fonts to your slides from classic Serif to modern Sans Serif. Full control over headings, body text, and accent fonts for a polished look</p>
+        <span class="feature-highlight"><i class="fas fa-text-height"></i> Font Library</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title"><i class="fas fa-images"></i> Standalone Image Generation & Editing</div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-brain"></i></div>
+      <h3>Topic Based Image Generation</h3>
+      <p>Separately enter any topic from "Neural Networks" to "Ancient History" and MIND2DECK generates high quality, relevant images instantly</p>
+      <span class="feature-highlight">MIND2DECK Generation</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-edit"></i></div>
+      <h3>Built In Image Editor</h3>
+      <p>Once images are generated, edit them directly on MIND2DECK. Crop, adjust brightness, add filters, annotate  no need for external software</p>
+      <span class="feature-highlight"><i class="fas fa-sliders-h"></i> Editing Tools</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-download"></i></div>
+      <h3>Multi Format Download</h3>
+      <p>Download your generated images in multiple formats  PNG, JPG, WEBP, and even PDF. Choose the quality and resolution that fits your project</p>
+      <span class="feature-highlight"><i class="fas fa-file-export"></i> 4+ Formats</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-database"></i></div>
+      <h3>All Data Stored Securely</h3>
+      <p>Every presentation, image, and chat history is safely stored in your account. Access them anytime, anywhere  your entire creative history preserved</p>
+      <span class="feature-highlight"><i class="fas fa-cloud-upload-alt"></i> Cloud Storage</span>
+    </div>
+  </div>
+
+  <div class="carousel-section">
+    <div class="carousel-header">
+      <div class="carousel-title"><i class="fas fa-file-powerpoint"></i>
+      <h3>Recent CS Presentations</h3></div>
+      <div class="carousel-nav">
+        <button class="carousel-nav-btn" onclick="slideCarousel('presentations', -1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-nav-btn" onclick="slideCarousel('presentations', 1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="carousel-container">
+      <div class="carousel-track" id="presentationsCarousel">
+        <div class="carousel-slide">
+          <div class="presentation-slide">
+            <div class="slide-thumbnail">
+              <img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Deep Learning Fundamentals">
+            </div>
+            <div class="slide-info">
+              <div class="slide-title"><i class="fas fa-file-powerpoint" style="color:#D4A017;"></i> Deep Learning Fundamentals</div>
+              <div class="slide-meta">
+                <span><i class="fas fa-sliders-h"></i> 24 slides</span>
+                <span><i class="fas fa-badge"></i> MIND2DECK generated</span>
+              </div>
+              <a href="/Dashboard/Index" class="btn btn-outline btn-small" style="width:100%; margin-top:auto;">View & Edit</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <div class="presentation-slide">
+            <div class="slide-thumbnail">
+              <img src="https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Graph Algorithms">
+            </div>
+            <div class="slide-info">
+              <div class="slide-title"><i class="fas fa-file-powerpoint" style="color:#D4A017;"></i> Graph Algorithms</div>
+              <div class="slide-meta">
+                <span><i class="fas fa-sliders-h"></i> 18 slides</span>
+                <span><i class="fas fa-badge"></i> Dijkstra & BFS</span>
+              </div>
+              <a href="/Dashboard/Index" class="btn btn-outline btn-small" style="width:100%; margin-top:auto;">View & Edit</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <div class="presentation-slide">
+            <div class="slide-thumbnail">
+              <img src="https://images.pexels.com/photos/573238/pexels-photo-573238.jpeg?auto=compress&cs=tinysrgb&w=600" alt="CNN Architectures">
+            </div>
+            <div class="slide-info">
+              <div class="slide-title"><i class="fas fa-file-powerpoint" style="color:#D4A017;"></i> CNN Architectures</div>
+              <div class="slide-meta">
+                <span><i class="fas fa-sliders-h"></i> 32 slides</span>
+                <span><i class="fas fa-badge"></i> ResNet, YOLO</span>
+              </div>
+              <a href="/Dashboard/Index" class="btn btn-outline btn-small" style="width:100%; margin-top:auto;">View & Edit</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-dots" id="presentationsDots"></div>
+  </div>
+
+  <div class="carousel-section">
+    <div class="carousel-header">
+      <div class="carousel-title"><i class="fas fa-images"></i><h3>MIND2DECK Generated Visuals</h3></div>
+      <div class="carousel-nav">
+        <button class="carousel-nav-btn" onclick="slideCarousel('images', -1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-nav-btn" onclick="slideCarousel('images', 1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="carousel-container">
+      <div class="carousel-track" id="imagesCarousel">
+        <div class="carousel-slide">
+          <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=600')">
+            <div class="img-box"><img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=600" alt="AI Processor"></div>
+            <div class="img-caption">
+              <h4><i class="fas fa-robot"></i> AI Processor</h4>
+              <p>Neural engine concept</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=600')">
+            <div class="img-box"><img src="https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Deep Learning"></div>
+            <div class="img-caption">
+              <h4><i class="fas fa-robot"></i> Deep Learning</h4>
+              <p>Neural connections</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=600')">
+            <div class="img-box"><img src="https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Python Algorithms"></div>
+            <div class="img-caption">
+              <h4><i class="fas fa-robot"></i> Python Algorithms</h4>
+              <p>Data structures</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-dots" id="imagesDots"></div>
+  </div>
+
+  <div class="double-rows-gallery">
+    <div class="section-title"><i class="fas fa-book-open"></i> 📚 AI & CS Core Concepts</div>
+    <div class="image-rows-grid" id="row1Images">
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Supervised Learning"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-robot"></i> Supervised Learning</h4>
+          <p>Regression & classification</p>
+        </div>
+      </div>
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/11035519/pexels-photo-11035519.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/11035519/pexels-photo-11035519.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Distributed Ledger"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-link"></i> Distributed Ledger</h4>
+          <p>Consensus algorithms</p>
+        </div>
+      </div>
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/12498346/pexels-photo-12498346.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/12498346/pexels-photo-12498346.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Neural Net Layers"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-brain"></i> Neural Net Layers</h4>
+          <p>Backpropagation</p>
+        </div>
+      </div>
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Robotics & AI"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-robot"></i> Robotics & AI</h4>
+          <p>Reinforcement learning</p>
+        </div>
+      </div>
+    </div>
+    <div class="section-title" style="margin-top: 2.5rem;"><i class="fas fa-microscope"></i> Cutting-Edge Research & Visuals</div>
+    <div class="image-rows-grid">
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Big Data Analytics"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-chart-bar"></i> Big Data Analytics</h4>
+          <p>Predictive modeling</p>
+        </div>
+      </div>
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Quantum Computing"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-microchip"></i> Quantum Algorithms</h4>
+          <p>Qubits & superposition</p>
+        </div>
+      </div>
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/11035520/pexels-photo-11035520.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/11035520/pexels-photo-11035520.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Cryptography"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-lock"></i> Cryptography</h4>
+          <p>Elliptic curve & hashing</p>
+        </div>
+      </div>
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/11035522/pexels-photo-11035522.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/11035522/pexels-photo-11035522.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Cloud Computing"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-cloud"></i> Cloud Native</h4>
+          <p>Kubernetes & serverless</p>
+        </div>
+      </div>
+    </div>
+    <div class="section-title" style="margin-top: 2.5rem;"><i class="fas fa-lightbulb"></i> Real-World AI Applications</div>
+    <div class="image-rows-grid">
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Generative Models"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-wand-magic-sparkles"></i> Generative Models</h4>
+          <p>Diffusion & GANs</p>
+        </div>
+      </div>
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Natural Language"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-language"></i> Natural Language</h4>
+          <p>Transformers & BERT</p>
+        </div>
+      </div>
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=600" alt="AI Security"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-shield"></i> AI Security</h4>
+          <p>Adversarial ML</p>
+        </div>
+      </div>
+      <div class="edu-img-card" onclick="openImageModal('https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        <div class="img-box"><img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=600" alt="AIOps & DevTools"></div>
+        <div class="img-caption">
+          <h4><i class="fas fa-tools"></i> AIOps & DevTools</h4>
+          <p>ML pipelines</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <div style="display: flex; flex-wrap: wrap; gap: 3rem; justify-content: space-between; align-items: flex-start;">
+      <div style="flex: 2; min-width: 300px;">
+        <h3 style="font-size: 2.2rem; color:#D4A017; margin-bottom: 1.2rem; font-family: 'Poppins', sans-serif;">MIND2DECK: Complete Learning Ecosystem</h3>
+        <p style="font-size: 1.1rem; color: rgba(255,255,255,0.9); margin-bottom: 1.5rem; line-height: 1.7; font-family: 'Inter', sans-serif;">
+          MIND2DECK redefines how educational content is created. It's not just a presentation tool it's your AI study partner. 
+          Generate slides with zero cost, get instant explanations via chatbot, design with multiple themes and fonts, 
+          create standalone topic-based images, edit them on the fly, and download in any format you need. 
+          All your data  presentations, images, chats is stored securely for you to revisit anytime.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+          <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 16px;"><h4 style="color:#D4A017; font-family:'Poppins'"><i class="fas fa-check-double"></i> 100% Free</h4><p style="font-size: 0.85rem;">No hidden charges</p></div>
+          <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 16px;"><h4 style="color:#D4A017; font-family:'Poppins'"><i class="fas fa-infinity"></i> Unlimited Use</h4><p style="font-size: 0.85rem;">Create as many slides</p></div>
+          <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 16px;"><h4 style="color:#D4A017; font-family:'Poppins'"><i class="fas fa-lock"></i> Secure Storage</h4><p style="font-size: 0.85rem;">Encrypted & saved</p></div>
+        </div>
+      </div>
+      <div style="flex: 1; min-width: 250px; text-align: center; background: rgba(212,160,23,0.05); padding: 2rem; border-radius: 32px;">
+        <i class="fas fa-graduation-cap" style="font-size: 4rem; color:#D4A017;"></i>
+        <h4 style="font-size: 1.5rem; margin: 1rem 0; font-family: 'Poppins';">Platform Statistics</h4>
+        <div class="stats-mini" style="flex-direction: column;"><div><div class="stat-number">500+</div><div class="stat-label">AI Books & Resources</div></div>
+        <div><div class="stat-number">2000+</div><div class="stat-label">Educational Visuals</div></div>
+        <div><div class="stat-number">∞</div><div class="stat-label">Free Forever</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin: 3rem 0;">
+    <h2 style="font-size: 2rem; background: linear-gradient(135deg, #FFFFFF, #D4A017); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: 'Poppins';">Ready to Create Without Limits?</h2>
+    <p style="color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 2rem; font-size: 1.1rem;">Join MIND2DECK today free, unlimited, and built for learners like you.</p>
+    <a href="/Account/Login" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 3rem;"><i class="fas fa-rocket"></i> Get Started It's Free</a>
+  </div>
+  <footer><i class="fas fa-shield-alt"></i> Secure Platform · <i class="fas fa-heart"></i> Built for Education · MIND2DECK © 2026 · All features free & unlimited</footer>
+</div>
+<div id="imageModal" class="image-modal" onclick="closeModalOutside(event)">
+  <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+  <img id="modalImg" class="modal-image" src="" alt="Preview">
+</div>
+<script>
+  function toggleDemoVideo() { const v = document.getElementById('demoVideo'); v.paused ? v.play() : v.pause(); }
+  document.addEventListener('DOMContentLoaded', () => { const video = document.getElementById('demoVideo'), cont = document.getElementById('demoVideoContainer'); if(video){ video.addEventListener('ended',()=>cont.classList.remove('playing')); video.addEventListener('play',()=>cont.classList.add('playing')); video.addEventListener('pause',()=>cont.classList.remove('playing')); } initCarousel(); });
+  const carousels = { presentations: { current: 0, track: null, slides: [], dots: null }, images: { current: 0, track: null, slides: [], dots: null } };
+  function initCarousel() { ['presentations','images'].forEach(n => { const t = document.getElementById(`${n}Carousel`); if(t){ const s = t.querySelectorAll('.carousel-slide'), d = document.getElementById(`${n}Dots`); carousels[n].track = t; carousels[n].slides = s; if(d) { d.innerHTML = ''; s.forEach((_,i)=>{ const dot=document.createElement('span'); dot.className='carousel-dot'+(i===0?' active':''); dot.onclick=()=>goToSlide(n,i); d.appendChild(dot); }); carousels[n].dots=d.children; } } }); }
+  function slideCarousel(name, dir) { const c = carousels[name]; if(!c?.track||!c.slides.length) return; const perView = window.innerWidth<=480?1:window.innerWidth<=768?2:3; c.current = Math.min(Math.max(0, c.current+dir), Math.max(0, c.slides.length-perView)); const slideW = c.slides[0].offsetWidth+24; c.track.style.transform=`translateX(-${c.current*slideW}px)`; if(c.dots) for(let i=0;i<c.dots.length;i++) c.dots[i].classList.toggle('active', i===Math.floor(c.current)); }
+  function goToSlide(name, idx) { const c = carousels[name]; if(!c?.track) return; const perView = window.innerWidth<=480?1:window.innerWidth<=768?2:3; c.current = Math.min(idx, Math.max(0, c.slides.length-perView)); const slideW = c.slides[0].offsetWidth+24; c.track.style.transform=`translateX(-${c.current*slideW}px)`; if(c.dots) for(let i=0;i<c.dots.length;i++) c.dots[i].classList.toggle('active', i===Math.floor(c.current)); }
+  function openImageModal(src) { const modal=document.getElementById('imageModal'), img=document.getElementById('modalImg'); if(modal&&img){ img.src=src; modal.classList.add('active'); document.body.style.overflow='hidden'; } }
+  function closeModal(){ const modal=document.getElementById('imageModal'); if(modal){ modal.classList.remove('active'); document.body.style.overflow=''; } }
+  function closeModalOutside(e){ if(e.target===document.getElementById('imageModal')) closeModal(); }
+  window.addEventListener('resize',()=>{['presentations','images'].forEach(name=>{ const c=carousels[name]; if(c.track&&c.slides.length){ const perView = window.innerWidth<=480?1:window.innerWidth<=768?2:3; c.current=Math.min(c.current, Math.max(0, c.slides.length-perView)); const slideW=c.slides[0].offsetWidth+24; c.track.style.transform=`translateX(-${c.current*slideW}px)`; } }); });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+  setInterval(()=>{ const sc=document.querySelector('.snow-container'); if(sc){ const s=document.createElement('div'); s.className='snowflake'; const sz=Math.random()*4+2+'px'; s.style.width=sz; s.style.height=sz; s.style.left=Math.random()*100+'vw'; s.style.animationDuration=Math.random()*3+4+'s'; s.style.opacity=Math.random()*0.6+0.2; sc.appendChild(s); setTimeout(()=>s.remove(),7000); } },150);
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+@model IEnumerable<FYPProject.Models.Presentation>
+@{
+    ViewData["Title"] = "Presentations Management";
+}
+
+@Html.AntiForgeryToken()
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="container">
+    <div class="dashboard-header">
+        <h1><i class="fas fa-file-powerpoint"></i> Presentations Management</h1>
+        <p>Review, manage, and delete generated presentations.</p>
+    </div>
+
+    <div class="admin-panel">
+        <div class="admin-sidebar">
+            <div class="admin-menu">
+                <a asp-action="Index" asp-controller="Admin">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a asp-action="Users" asp-controller="Admin">
+                    <i class="fas fa-users"></i> Users
+                </a>
+                <a asp-action="Projects" asp-controller="Admin">
+                    <i class="fas fa-folder"></i> Projects
+                </a>
+                <a asp-action="Presentations" asp-controller="Admin" class="active">
+                    <i class="fas fa-file-powerpoint"></i> Presentations
+                </a>
+                <a asp-action="Analytics" asp-controller="Admin">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </a>
+                <a asp-action="Settings" asp-controller="Admin">
+                    <i class="fas fa-sliders-h"></i> Settings
+                </a>
+            </div>
+        </div>
+
+        <div class="admin-content">
+            <div class="content-list">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="list-actions">
+                        <label class="select-all-label">
+                            <input type="checkbox" id="selectAllPresentations" /> Select All
+                        </label>
+                        <button id="deleteSelectedPresentations" class="btn btn-outline-danger" style="display:none;" onclick="deleteSelectedPresentations()">
+                            <i class="fas fa-trash"></i> Delete Selected
+                        </button>
+                    </div>
+                    <table class="content-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllPresentationsHeader" /></th>
+                                <th>Title</th>
+                                <th>Topic</th>
+                                <th>User</th>
+                                <th>Slides</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var presentation in Model)
+                            {
+                                <tr>
+                                    <td><input type="checkbox" class="presentation-checkbox" value="@presentation.Id" /></td>
+                                    <td>@presentation.Title</td>
+                                    <td>@presentation.Topic</td>
+                                    <td>@(presentation.UserEmail ?? "Unknown")</td>
+                                    <td>@presentation.SlideCount</td>
+                                    <td><span class="status-badge status-@presentation.Status?.ToLower()">@(presentation.Status ?? "Draft")</span></td>
+                                    <td>@presentation.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary" onclick="viewPresentation(@presentation.Id)">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="viewPresentation(@presentation.Id)">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deletePresentation(@presentation.Id)">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <i class="fas fa-file-powerpoint fa-3x"></i>
+                        <h3>No Presentations Found</h3>
+                        <p>There are no generated presentations in the system right now.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    .dashboard-header { text-align: center; margin-bottom: 30px; }
+    .dashboard-header h1 { color: #2c3e50; margin-bottom: 10px; }
+    .dashboard-header p { color: #7f8c8d; font-size: 16px; }
+
+    .admin-panel { display: flex; gap: 30px; }
+    .admin-sidebar { width: 280px; flex-shrink: 0; }
+    .admin-menu { background: #0B1A33; border-radius: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); padding: 24px; }
+    .admin-menu a { display: block; padding: 14px 18px; margin-bottom: 10px; text-decoration: none; color: #c9d1ff; border-radius: 12px; transition: all 0.25s ease; font-weight: 600; }
+    .admin-menu a:hover { background: #162c4b; color: #fff; }
+    .admin-menu a.active { background: #D4A017; color: #0B1A33; }
+
+    .admin-content { flex: 1; }
+    .content-list { background: #112240; border-radius: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); padding: 24px; border: 1px solid rgba(212, 160, 23, 0.15); }
+
+    .list-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .select-all-label { display: flex; align-items: center; gap: 8px; color: #dcdcdc; }
+
+    .content-table { width: 100%; border-collapse: collapse; }
+    .content-table th, .content-table td { padding: 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle; color: #e8e8e8; }
+    .content-table th { background: rgba(212, 160, 23, 0.08); font-weight: 700; color: #f8f1e4; }
+    .content-table tr { transition: background 0.25s ease; }
+    .content-table tr:hover { background: rgba(212, 160, 23, 0.08); }
+    .content-table td button { margin-right: 6px; }
+
+    .btn { padding: 6px 12px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-sm { padding: 4px 8px; font-size: 12px; }
+    .btn-outline-primary { border: 1px solid #D4A017; color: #D4A017; background: transparent; }
+    .btn-outline-primary:hover { background: #D4A017; color: #0B1A33; }
+    .btn-outline-danger { border: 1px solid #e74c3c; color: #e74c3c; background: transparent; }
+    .btn-outline-danger:hover { background: #e74c3c; color: white; }
+
+    .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-badge.status-draft { background: #162c4b; color: #a0b1d6; }
+    .status-badge.status-completed { background: rgba(39, 174, 96, 0.15); color: #27ae60; }
+    .status-badge.status-processing { background: rgba(241, 196, 15, 0.15); color: #f1c40f; }
+    .status-badge.status-failed { background: rgba(231, 76, 60, 0.15); color: #e74c3c; }
+
+    .empty-state { text-align: center; padding: 50px 20px; color: #7f8c8d; }
+    .empty-state i { margin-bottom: 20px; opacity: 0.5; }
+</style>
+
+<script>
+    const selectAllHeader = document.getElementById('selectAllPresentationsHeader');
+    const selectAllToggle = document.getElementById('selectAllPresentations');
+
+    if (selectAllHeader) {
+        selectAllHeader.addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.presentation-checkbox');
+            checkboxes.forEach(cb => cb.checked = this.checked);
+            updateDeleteButton();
+        });
+    }
+
+    if (selectAllToggle) {
+        selectAllToggle.addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.presentation-checkbox');
+            checkboxes.forEach(cb => cb.checked = this.checked);
+            updateDeleteButton();
+        });
+    }
+
+    document.addEventListener('change', function(e) {
+        if (e.target.classList.contains('presentation-checkbox')) {
+            updateDeleteButton();
+        }
+    });
+
+    function updateDeleteButton() {
+        const checkedBoxes = document.querySelectorAll('.presentation-checkbox:checked');
+        const deleteBtn = document.getElementById('deleteSelectedPresentations');
+        if (deleteBtn) {
+            deleteBtn.style.display = checkedBoxes.length > 0 ? 'inline-block' : 'none';
+        }
+    }
+
+    function viewPresentation(id) {
+        window.location.href = '/Dashboard/PresentationEditor?id=' + id;
+    }
+
+    function deletePresentation(id) {
+        if (confirm('Are you sure you want to delete this presentation?')) {
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+            fetch('/Admin/DeletePresentation', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': token
+                },
+                body: 'id=' + id
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert('Failed to delete presentation');
+                }
+            })
+            .catch(err => console.error(err));
+        }
+    }
+
+    function deleteSelectedPresentations() {
+        const checkedBoxes = document.querySelectorAll('.presentation-checkbox:checked');
+        if (checkedBoxes.length === 0) return;
+        if (confirm(`Delete ${checkedBoxes.length} selected presentations?`)) {
+            const ids = Array.from(checkedBoxes).map(cb => parseInt(cb.value));
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+            
+            fetch('/Admin/DeleteSelectedPresentations', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': token
+                },
+                body: JSON.stringify(ids)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert('Failed to delete presentations');
+                }
+            })
+            .catch(err => console.error(err));
+        }
+    }
+</script>

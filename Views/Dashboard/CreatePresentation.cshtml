@@ -1,0 +1,694 @@
+@model CreatePresentationViewModel
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* [Existing styles unchanged - omitted for brevity, keeping all original CSS] */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #0B1A33;
+            color: #FFFFFF;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header - Navy & Gold Style */
+        .dashboard-header {
+            text-align: left;
+            padding: 0 0 2rem 0;
+        }
+
+        .glow-text {
+            color: #D4A017;
+            text-shadow: 0 0 30px rgba(212, 160, 23, 0.3);
+            font-weight: 800;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .text-muted {
+            color: rgba(255, 255, 255, 0.6) !important;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        /* Main Card - Navy & Gold Style */
+        .presentation-wizard {
+            background: #112240;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(212, 160, 23, 0.15);
+        }
+
+        .wizard-step h3 {
+            color: #D4A017;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        /* Form Styles - Navy & Gold Style */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #FFFFFF;
+            font-size: 0.9rem;
+        }
+
+        .form-control, .form-select {
+            width: 100%;
+            background: #0B1A33;
+            border: 1px solid rgba(212, 160, 23, 0.2);
+            color: #FFFFFF;
+            border-radius: 10px;
+            padding: 0.875rem 1rem;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: #0B1A33;
+            border-color: #D4A017;
+            box-shadow: 0 0 0 0.2rem rgba(212, 160, 23, 0.25);
+            color: #FFFFFF;
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Row Layout */
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Checkbox Styles - Navy & Gold Style */
+        .checkbox-group {
+            margin: 1.5rem 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 1.25rem;
+            height: 1.25rem;
+            accent-color: #D4A017;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            color: #FFFFFF;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item label i {
+            color: #D4A017;
+        }
+
+        /* Button Group */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0 1.5rem 0;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-info {
+            background: #D4A017;
+            color: #0B1A33;
+            flex: 1;
+        }
+
+        .btn-info:hover:not(:disabled) {
+            background: #b88a12;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 160, 23, 0.3);
+        }
+
+        .btn-info:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #D4A017;
+            border: 1px solid rgba(212, 160, 23, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 160, 23, 0.1);
+            border-color: #D4A017;
+        }
+
+        /* Model Info Section - Navy & Gold Style */
+        .model-section {
+            background: #0B1A33;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+            border: 1px solid rgba(212, 160, 23, 0.2);
+        }
+
+        .model-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .model-header i {
+            color: #D4A017;
+            font-size: 1.1rem;
+        }
+
+        .model-header span {
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .model-content {
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            background: #112240;
+            padding: 0.875rem 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #D4A017;
+            color: #E2E8F0;
+            font-size: 0.9rem;
+        }
+
+        .model-content code {
+            color: #D4A017;
+            background: transparent;
+        }
+
+        .model-details {
+            margin-top: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .model-details span i {
+            color: #D4A017;
+            margin-right: 0.25rem;
+        }
+
+        /* Progress Modal - Navy & Gold Style */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(11, 26, 51, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #112240;
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid #D4A017;
+            box-shadow: 0 0 50px rgba(212, 160, 23, 0.2);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .modal-content i {
+            font-size: 3rem;
+            color: #D4A017;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content h4 {
+            color: #D4A017;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .progress {
+            background: rgba(212, 160, 23, 0.1);
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #D4A017, #b88a12);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        #progressText {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+        }
+
+        .modal-footer-text {
+            margin-top: 1.5rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+
+        .modal-footer-text i {
+            font-size: 0.85rem;
+            margin-right: 0.25rem;
+        }
+
+        /* Notification - Navy & Gold Style */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            color: #FFFFFF;
+            font-weight: 500;
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+            max-width: 400px;
+        }
+
+        .notification.success {
+            background: rgba(76, 175, 80, 0.2);
+            border-left: 4px solid #4CAF50;
+        }
+
+        .notification.error {
+            background: rgba(244, 67, 54, 0.2);
+            border-left: 4px solid #F44336;
+        }
+
+        .notification.warning {
+            background: rgba(212, 160, 23, 0.2);
+            border-left: 4px solid #D4A017;
+        }
+
+        .notification.info {
+            background: rgba(33, 150, 243, 0.2);
+            border-left: 4px solid #2196F3;
+        }
+
+        .notification i {
+            margin-right: 0.5rem;
+        }
+
+        @@keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Scrollbar - Navy & Gold Style */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0B1A33;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D4A017;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b88a12;
+        }
+
+        /* Selection - Navy & Gold Style */
+        ::selection {
+            background: rgba(212, 160, 23, 0.3);
+            color: #D4A017;
+        }
+
+        /* Responsive */
+        @@media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .row {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+}
+
+<div class="container">
+    <!-- Header -->
+    <div class="dashboard-header">
+        <h1 class="glow-text">Create New Presentation</h1>
+        <p class="text-muted">Enter your topic and let AI generate a complete presentation</p>
+    </div>
+
+    <!-- Main Form Card -->
+    <div class="presentation-wizard">
+        <div class="wizard-step">
+            <form id="aiForm" novalidate>
+                <div id="validationSummary" class="alert alert-danger" style="display: none;"></div>
+                
+                <!-- Presentation Title -->
+                <div class="form-group">
+                    <label class="form-label">Presentation Title <span style="color: #D4A017;">*</span></label>
+                    <input type="text" 
+                           name="Topic" 
+                           id="presentationTopic"
+                           class="form-control" 
+                           placeholder="Enter presentation title"
+                           value="@Model?.Topic"
+                           required />
+                    <span class="text-danger" id="topicError"></span>
+                </div>
+
+                <!-- Topic Description -->
+                <div class="form-group">
+                    <label class="form-label">Detailed Description (Optional)</label>
+                    <textarea name="Description"
+                              class="form-control" 
+                              placeholder="Describe your presentation topic in detail..."
+                              rows="4">@Model?.Description</textarea>
+                </div>
+
+                <!-- Number of Slides & Template Row -->
+                <div class="row">
+                    <div class="form-group">
+                        <label class="form-label">Number of Slides</label>
+                        <input type="number" 
+                               name="SlideCount" 
+                               class="form-control" 
+                               value="@(Model?.SlideCount ?? 10)" 
+                               min="3" 
+                               max="20" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Template</label>
+                        <select name="Template" class="form-select">
+                            <option value="Business" selected="@(Model?.Template == "Business")">Business</option>
+                            <option value="Education" selected="@(Model?.Template == "Education")">Education</option>
+                            <option value="Creative" selected="@(Model?.Template == "Creative")">Creative</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Visual Style Selector -->
+                <div class="form-group">
+                    <label class="form-label">Visual Style</label>
+                    <select name="Style" class="form-select">
+                        <option value="realistic" selected="@(Model?.Style == "realistic")">Realistic Photography</option>
+                        <option value="professional" selected="@(Model?.Style == "professional")">Professional Business</option>
+                        <option value="creative" selected="@(Model?.Style == "creative")">Creative Art</option>
+                    </select>
+                </div>
+
+                <!-- Checkbox Options -->
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="GenerateImages" id="generateImages" value="true" checked="@(Model?.GenerateImages == true)" />
+                        <label for="generateImages">
+                            <i class="fas fa-image"></i>
+                            Generate MIND2DECK Images
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Button Group -->
+                <div class="button-group">
+                    <button type="submit" class="btn btn-info" id="submitBtn">
+                        <i class="fas fa-magic"></i>
+                        <span id="submitText">Generate Presentation</span>
+                        <span id="loadingSpinner" class="fas fa-spinner fa-spin" style="display: none;"></span>
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="previewPresentation()">
+                        <i class="fas fa-eye"></i>
+                        Preview
+                    </button>
+                </div>
+            </form>
+
+            <!-- Model Info Section -->
+            <div class="model-section">
+                <div class="model-header">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Pipeline</span>
+                </div>
+                <div class="model-content">
+                    <code>Topic → Text → Images → PPTX → Editor</code>
+                </div>
+                <div class="model-details">
+                    <span><i class="fas fa-brain"></i>AI Content Gen</span>
+                    <span><i class="fas fa-image"></i>Image Gen</span>
+                    <span><i class="fas fa-file-powerpoint"></i>PPT Export</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Progress Modal -->
+<div class="modal-overlay" id="progressModal">
+    <div class="modal-content">
+        <i class="fas fa-robot fa-spin"></i>
+        <h4 id="modalTitle">AI is Creating Your Presentation</h4>
+        <div class="progress">
+            <div class="progress-bar" id="progressFill"></div>
+        </div>
+        <div id="progressText">Initializing AI models...</div>
+        <div class="modal-footer-text">
+            <i class="fas fa-circle-notch fa-spin"></i>
+            This may take 1-2 minutes
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            const $form = $('#aiForm');
+            const $submitBtn = $('#submitBtn');
+            const $submitText = $('#submitText');
+            const $loadingSpinner = $('#loadingSpinner');
+            const $progressModal = $('#progressModal');
+            const $progressFill = $('#progressFill');
+            const $progressText = $('#progressText');
+            const $topicInput = $('#presentationTopic');
+            const $validationSummary = $('#validationSummary');
+            const $topicError = $('#topicError');
+
+            // Clear errors on input
+            $topicInput.on('input', function() {
+                $(this).removeClass('is-invalid');
+                $topicError.text('');
+                $validationSummary.hide();
+            });
+
+            // AJAX Form Submit
+            $form.on('submit', function(e) {
+                e.preventDefault();
+
+                const topic = $topicInput.val().trim();
+                if (!topic) {
+                    $topicInput.addClass('is-invalid').focus();
+                    $topicError.text('Presentation title is required');
+                    showNotification('Please enter a presentation title/topic', 'warning');
+                    return false;
+                }
+
+                // Show loading states
+                $submitBtn.prop('disabled', true);
+                $submitText.hide();
+                $loadingSpinner.show();
+                $progressModal.show();
+                $progressFill.css('width', '0%');
+                updateProgress('Starting AI generation...', 5);
+
+                // FAST PROGRESS for 4-5 second redirect
+                let progress = 5;
+                const progressInterval = setInterval(() => {
+                    progress += Math.random() * 2 + 1;
+                    if (progress > 92) progress = 92;
+                    $progressFill.css('width', progress + '%');
+                }, 800);
+
+                // AJAX POST
+                $.ajax({
+                    url: '@Url.Action("GenerateWithAI", "Dashboard")',
+                    type: 'POST',
+                    data: $form.serialize(),
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    success: function(response) {
+                        clearInterval(progressInterval);
+                        $progressFill.css('width', '100%');
+                        
+                        if (response.success && response.redirectUrl) {
+                            updateProgress('✅ Presentation ready! Redirecting...', 100);
+                            showNotification('Presentation generated successfully!', 'success');
+                            
+                            setTimeout(() => {
+                                window.location.href = response.redirectUrl;
+                            }, 1200);
+                        } else {
+                            updateProgress('⚠️ Some steps completed', 100);
+                            hideModal();
+                            showNotification(response.message || 'Generation completed with warnings', 'info');
+                        }
+                    },
+                    error: function(xhr) {
+                        clearInterval(progressInterval);
+                        hideModal();
+                        
+                        let errorMsg = 'Failed to generate presentation';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        } else if (xhr.status === 400) {
+                            errorMsg = 'Invalid input';
+                        } else if (xhr.status === 500) {
+                            errorMsg = 'Server error - please try again';
+                        }
+                        
+                        showNotification(errorMsg, 'error');
+                        console.error('AJAX Error:', xhr);
+                    },
+                    complete: function() {
+                        clearInterval(progressInterval);
+                        $submitBtn.prop('disabled', false);
+                        $submitText.show();
+                        $loadingSpinner.hide();
+                    }
+                });
+            });
+
+            function updateProgress(text, percent) {
+                $progressText.text(text);
+                $progressFill.css('width', percent + '%');
+            }
+
+            function hideModal() {
+                $progressModal.hide();
+                $progressFill.css('width', '0%');
+            }
+        });
+
+        function previewPresentation() {
+            const topic = $('#presentationTopic').val().trim();
+            if (!topic) {
+                showNotification('Enter a topic to preview', 'warning');
+                return;
+            }
+            showNotification('Preview shows your generation settings - full preview in editor after generation!', 'info');
+        }
+
+        function showNotification(message, type = 'info') {
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            
+            const notification = $(`
+                <div class="notification ${type}">
+                    <i class="fas ${icons[type] || 'fa-info-circle'}"></i>
+                    ${message}
+                </div>
+            `);
+            
+            $('body').append(notification);
+            
+            setTimeout(() => {
+                notification.fadeOut(300, function() {
+                    $(this).remove();
+                });
+            }, 4000);
+        }
+
+        // ESC to close modal
+        $(document).on('keydown', function(e) {
+            if (e.key === 'Escape') {
+                $('#progressModal').hide();
+            }
+        });
+    </script>
+}

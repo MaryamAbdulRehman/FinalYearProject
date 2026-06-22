@@ -1,0 +1,58 @@
+# Environment & Configuration
+.env
+.env.local
+.env.*.local
+appsettings.*.json
+
+# Build outputs
+bin/
+obj/
+out/
+
+# IDE & Editor files
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+.venv
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# User-specific files
+*.user
+*.user.*
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Generated files
+wwwroot/GeneratedImages/*
+wwwroot/GeneratedVideos/*
+!wwwroot/GeneratedImages/.gitkeep
+!wwwroot/GeneratedVideos/.gitkeep
+
+# Temporary files
+*.tmp
+tmp/
+temp/

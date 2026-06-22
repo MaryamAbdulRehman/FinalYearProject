@@ -1,0 +1,277 @@
+@model UserSettingsViewModel
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<div class="container">
+    <div class="dashboard-header">
+        <h1 class="glow-text"><i class="fas fa-cog"></i> Settings</h1>
+        <p class="text-muted">Customize your Mind2Deck experience</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 250px 1fr; gap: 2rem;">
+        <!-- Sidebar Menu -->
+        <div style="background: #112240; border-radius: 12px; padding: 1.5rem; height: fit-content; border: 1px solid rgba(212, 160, 23, 0.15);">
+            <div class="settings-menu">
+                <a href="#profile" class="settings-menu-item active" style="display: block; padding: 0.75rem 1rem; color: #D4A017; text-decoration: none; border-radius: 8px; margin-bottom: 0.5rem; transition: all 0.3s ease;">
+                    <i class="fas fa-user" style="margin-right: 0.75rem;"></i> Profile
+                </a>
+                <a href="#account" class="settings-menu-item" style="display: block; padding: 0.75rem 1rem; color: #fff; text-decoration: none; border-radius: 8px; margin-bottom: 0.5rem; transition: all 0.3s ease;">
+                    <i class="fas fa-key" style="margin-right: 0.75rem;"></i> Account
+                </a>
+                <a href="#preferences" class="settings-menu-item" style="display: block; padding: 0.75rem 1rem; color: #fff; text-decoration: none; border-radius: 8px; margin-bottom: 0.5rem; transition: all 0.3s ease;">
+                    <i class="fas fa-sliders-h" style="margin-right: 0.75rem;"></i> Preferences
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div>
+            <!-- Profile Section -->
+            <div id="profile" class="settings-section" style="background: #112240; border-radius: 12px; padding: 2rem; border: 1px solid rgba(212, 160, 23, 0.15);">
+                <h2 style="color: #D4A017; margin-bottom: 1.5rem; font-weight: 600;"><i class="fas fa-user" style="margin-right: 0.75rem;"></i> Profile Settings</h2>
+                <form id="profileSettingsForm">
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label class="form-label" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #FFFFFF;">Full Name</label>
+                        <input type="text" id="FullName" name="FullName" value="@Model.FullName" class="form-control" placeholder="Your name" style="width: 100%; background: #0B1A33; border: 1px solid rgba(212, 160, 23, 0.2); color: #FFFFFF; border-radius: 10px; padding: 0.875rem 1rem; font-family: 'Inter', sans-serif;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label class="form-label" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #FFFFFF;">Email</label>
+                        <input type="email" id="Email" name="Email" value="@Model.Email" class="form-control" placeholder="Your email" style="width: 100%; background: #0B1A33; border: 1px solid rgba(212, 160, 23, 0.2); color: #FFFFFF; border-radius: 10px; padding: 0.875rem 1rem; font-family: 'Inter', sans-serif;" readonly>
+                        <small style="color: rgba(255,255,255,0.5)">Email cannot be changed for security reasons.</small>
+                    </div>
+                    <button type="submit" class="btn" style="background: #D4A017; color: #0B1A33; padding: 0.875rem 2rem; border-radius: 10px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s ease;">
+                        <i class="fas fa-save" style="margin-right: 0.5rem;"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+
+            <!-- Account Section -->
+            <div id="account" class="settings-section" style="display:none; background: #112240; border-radius: 12px; padding: 2rem; border: 1px solid rgba(212, 160, 23, 0.15);">
+                <h2 style="color: #D4A017; margin-bottom: 1.5rem; font-weight: 600;"><i class="fas fa-key" style="margin-right: 0.75rem;"></i> Account Security</h2>
+                <form id="accountSecurityForm">
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label class="form-label" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #FFFFFF;">Current Password</label>
+                        <input type="password" class="form-control" style="width: 100%; background: #0B1A33; border: 1px solid rgba(212, 160, 23, 0.2); color: #FFFFFF; border-radius: 10px; padding: 0.875rem 1rem; font-family: 'Inter', sans-serif;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label class="form-label" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #FFFFFF;">New Password</label>
+                        <input type="password" class="form-control" style="width: 100%; background: #0B1A33; border: 1px solid rgba(212, 160, 23, 0.2); color: #FFFFFF; border-radius: 10px; padding: 0.875rem 1rem; font-family: 'Inter', sans-serif;">
+                    </div>
+                    <button type="submit" class="btn" style="background: #D4A017; color: #0B1A33; padding: 0.875rem 2rem; border-radius: 10px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s ease;">
+                        <i class="fas fa-lock" style="margin-right: 0.5rem;"></i> Update Password
+                    </button>
+                </form>
+            </div>
+
+            <!-- Preferences Section -->
+            <div id="preferences" class="settings-section" style="display:none; background: #112240; border-radius: 12px; padding: 2rem; border: 1px solid rgba(212, 160, 23, 0.15);">
+                <h2 style="color: #D4A017; margin-bottom: 1.5rem; font-weight: 600;"><i class="fas fa-sliders-h" style="margin-right: 0.75rem;"></i> Preferences</h2>
+                <form id="preferencesSettingsForm">
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label class="form-label" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #FFFFFF;">Theme</label>
+                        <select class="form-control" style="width: 100%; background: #0B1A33; border: 1px solid rgba(212, 160, 23, 0.2); color: #FFFFFF; border-radius: 10px; padding: 0.875rem 1rem; font-family: 'Inter', sans-serif;">
+                            <option>Dark</option>
+                            <option>Light</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label class="form-label" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #FFFFFF;">Default Export Format</label>
+                        <select class="form-control" style="width: 100%; background: #0B1A33; border: 1px solid rgba(212, 160, 23, 0.2); color: #FFFFFF; border-radius: 10px; padding: 0.875rem 1rem; font-family: 'Inter', sans-serif;">
+                            <option>PPTX</option>
+                            <option>PDF</option>
+                            <option>Video</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="background: #D4A017; color: #0B1A33; padding: 0.875rem 2rem; border-radius: 10px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s ease;">
+                        <i class="fas fa-check" style="margin-right: 0.5rem;"></i> Save Preferences
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Global styles for the page */
+    body {
+        background-color: #0B1A33;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .dashboard-header {
+        text-align: left;
+        padding: 0 0 2rem 0;
+    }
+
+    .glow-text {
+        color: #D4A017;
+        text-shadow: 0 0 30px rgba(212, 160, 23, 0.3);
+        font-weight: 800;
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .text-muted {
+        color: rgba(255, 255, 255, 0.6) !important;
+        font-weight: 400;
+    }
+
+    /* Form control focus states */
+    .form-control:focus {
+        outline: none;
+        border-color: #D4A017 !important;
+        box-shadow: 0 0 0 0.2rem rgba(212, 160, 23, 0.25) !important;
+    }
+
+    /* Settings menu item hover */
+    .settings-menu-item:hover {
+        background: rgba(212, 160, 23, 0.1);
+    }
+
+    /* Button hover effect */
+    .btn:hover {
+        background: #b88a12 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(212, 160, 23, 0.3);
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #0B1A33;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #D4A017;
+        border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #b88a12;
+    }
+
+    /* Selection color */
+    ::selection {
+        background: rgba(212, 160, 23, 0.3);
+        color: #D4A017;
+    }
+
+    .notification {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #112240;
+        color: #D4A017;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        border: 2px solid #D4A017;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        z-index: 9999;
+        font-weight: 600;
+        display: none;
+    }
+</style>
+
+@section Scripts {
+<script>
+    document.querySelectorAll('.settings-menu-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Hide all sections
+            document.querySelectorAll('.settings-section').forEach(s => s.style.display = 'none');
+            
+            // Reset all menu items color
+            document.querySelectorAll('.settings-menu-item').forEach(i => {
+                i.style.color = '#fff';
+                i.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetId = this.getAttribute('href').substring(1);
+            document.getElementById(targetId).style.display = 'block';
+            
+            // Highlight selected menu item
+            this.style.color = '#D4A017';
+            this.classList.add('active');
+        });
+    });
+
+    // AJAX Form Submission
+    document.getElementById('profileSettingsForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const data = {};
+        formData.forEach((value, key) => data[key] = value);
+
+        showNotification('Saving changes...', 'info');
+
+        fetch('/Dashboard/SaveSettings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(result => {
+            if (result.success) {
+                showNotification(result.message, 'success');
+            } else {
+                showNotification('Error: ' + result.message, 'error');
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            showNotification('Failed to save settings', 'error');
+        });
+    });
+
+    // Mock success for other forms
+    ['accountSecurityForm', 'preferencesSettingsForm'].forEach(id => {
+        const form = document.getElementById(id);
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                showNotification('Settings updated successfully!', 'success');
+            });
+        }
+    });
+
+    function showNotification(message, type = 'info') {
+        const colors = {
+            'success': '#D4A017',
+            'error': '#dc3545',
+            'info': '#D4A017',
+            'warning': '#ffc107'
+        };
+        
+        let notification = document.querySelector('.notification');
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.className = 'notification';
+            document.body.appendChild(notification);
+        }
+        
+        notification.innerText = message;
+        notification.style.color = colors[type] || '#D4A017';
+        notification.style.borderColor = colors[type] || '#D4A017';
+        notification.style.display = 'block';
+        
+        setTimeout(() => {
+            notification.style.display = 'none';
+        }, 3000);
+    }
+</script>
+}
